@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Blog - เว็บไซต์บทความด้าน IT</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">
+        <i class="bi bi-code-slash"></i> IT Blog
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html">หน้าแรก</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="register.html">สมัครสมาชิก</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="login.html">Login</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Blog Article Form -->
+  <div class="container my-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="card shadow">
+          <div class="card-header bg-primary text-white">
+            <h3 class="mb-0"><i class="bi bi-pencil-square"></i> สร้างบทความใหม่</h3>
+          </div>
+          <div class="card-body">
+            <form id="blogForm" novalidate>
+              <!-- ชื่อเรื่องบทความ -->
+              <div class="mb-3">
+                <label for="article_title" class="form-label">ชื่อเรื่องบทความ <span
+                    class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="article_title" name="article_title"
+                  placeholder="กรอกชื่อเรื่องบทความ" required />
+                <div class="invalid-feedback">กรุณากรอกชื่อเรื่องบทความ</div>
+              </div>
+
+              <!-- ชื่อผู้เขียน -->
+              <div class="mb-3">
+                <label for="author_name" class="form-label">ชื่อผู้เขียน <span class="text-danger">*</span></label>
+                <input type="text" class="form-control" id="author_name" name="author_name"
+                  placeholder="กรอกชื่อผู้เขียน" required />
+                <div class="invalid-feedback">กรุณากรอกชื่อผู้เขียน</div>
+              </div>
+
+              <!-- หมวดหมู่ -->
+              <div class="mb-3">
+                <label for="category" class="form-label">หมวดหมู่</label>
+                <select class="form-select" id="category" name="category">
+                  <option value="" selected>-- เลือกหมวดหมู่ --</option>
+                  <option value="HTML">HTML</option>
+                  <option value="CSS">CSS</option>
+                  <option value="JavaScript">JavaScript</option>
+                  <option value="Bootstrap">Bootstrap</option>
+                  <option value="Web Design">Web Design</option>
+                  <option value="Other">อื่นๆ</option>
+                </select>
+              </div>
+
+              <!-- เนื้อหาบทความ -->
+              <div class="mb-3">
+                <label for="content" class="form-label">เนื้อหาบทความ <span class="text-danger">*</span></label>
+                <textarea class="form-control" id="content" name="content" rows="6"
+                  placeholder="กรอกเนื้อหาบทความ (ความยาวต่ำสุด 100 ตัวอักษร)" minlength="100" required></textarea>
+                <div class="form-text">ความยาวต่ำสุด 100 ตัวอักษร</div>
+                <div class="invalid-feedback">กรุณากรอกเนื้อหาบทความอย่างน้อย 100 ตัวอักษร</div>
+              </div>
+
+              <!-- รูปภาพประกอบ (URL) -->
+              <div class="mb-3">
+                <label for="image_url" class="form-label">รูปภาพประกอบ (URL)</label>
+                <input type="url" class="form-control" id="image_url" name="image_url"
+                  placeholder="https://example.com/image.jpg" />
+                <div class="form-text">ใส่ URL ของรูปภาพที่ต้องการใช้ประกอบบทความ</div>
+              </div>
+
+              <!-- Checkbox ยอมรับการเผยแพร่ -->
+              <div class="mb-4">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="publish_consent" name="publish_consent"
+                    required />
+                  <label class="form-check-label" for="publish_consent">
+                    ยอมรับการเผยแพร่บทความ <span class="text-danger">*</span>
+                  </label>
+                  <div class="invalid-feedback">กรุณายอมรับการเผยแพร่บทความ</div>
+                </div>
+              </div>
+
+              <!-- Submit Button -->
+              <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-primary btn-lg">
+                  <i class="bi bi-send"></i> เผยแพร่บทความ
+                </button>
+                <button type="reset" class="btn btn-outline-secondary">
+                  <i class="bi bi-arrow-counterclockwise"></i> ล้างข้อมูล
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Bootstrap form validation
+    (function () {
+      'use strict';
+      var forms = document.querySelectorAll('#blogForm');
+      Array.prototype.slice.call(forms).forEach(function (form) {
+        form.addEventListener('submit', function (event) {
+          if (!form.checkValidity()) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+          form.classList.add('was-validated');
+        }, false);
+      });
+    })();
+  </script>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center py-4 mt-5">
+    <div class="container">
+      <p>&copy; 2025 IT Blog. สงวนลิขสิทธิ์</p>
+      <p class="text-muted small">ติดต่อเรา: info@itblog.com</p>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.mi
+n.js"></script>
+  <script src="js/script.js"></script>
+</body>
+
+</html>
