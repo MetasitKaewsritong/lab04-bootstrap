@@ -6,7 +6,7 @@
 
 ## 📄 หน้าแรก (index.html)
 
-![หน้าแรก IT Blog](index.html.png)
+![หน้าแรก IT Blog](images/index.html.png)
 
 ### คำอธิบาย
 หน้าหลักของเว็บไซต์ IT Blog แสดงบทความล่าสุด
@@ -29,7 +29,7 @@
 
 ## ✍️ หน้าสร้างบทความ (create-blog.html)
 
-![หน้าสร้างบทความ](create-blog.html.png)
+![หน้าสร้างบทความ](images/create-blog.html.png)
 
 ### คำอธิบาย
 ฟอร์มสำหรับสร้างบทความใหม่พร้อม validation
@@ -54,7 +54,7 @@
 
 ## 🔐 หน้า Login (login.html)
 
-![หน้า Login](login.html.png)
+![หน้า Login](images/login.html.png)
 
 ### คำอธิบาย
 ฟอร์มเข้าสู่ระบบสำหรับสมาชิก
@@ -81,7 +81,7 @@
 
 ## 📝 หน้าสมัครสมาชิก (register.html)
 
-![หน้าสมัครสมาชิก](register.html.png)
+![หน้าสมัครสมาชิก](images/register.html.png)
 
 ### คำอธิบาย
 ฟอร์มลงทะเบียนสำหรับสมาชิกใหม่
